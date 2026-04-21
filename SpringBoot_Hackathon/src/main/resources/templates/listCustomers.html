@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách khách hàng</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <h3 th:if="${list.size()==0}">Chưa có khách hàng nào!</h3>
+        <div th:if="${list.size()>0}">
+            <h1>DANH SÁCH KHÁCH HÀNG</h1>
+            <table class="table table-bordered table-striped">
+                <tr>
+                    <th>Số thứ tự</th>
+                    <th>Mã khách hàng</th>
+                    <th>Họ tên khách hàng</th>
+                    <th>Giới tính</th>
+                    <th>Ngày sinh</th>
+                    <th>Quê quán</th>
+                    <th>Email</th>
+                    <th>Số điện thoại</th>
+                </tr>
+
+                <tr th:each="c,index: ${list}">
+                    <td th:text="${index.count}"></td>
+                    <td th:text="${c.cusId}"></td>
+                    <td th:text="${c.cusName}"></td>
+                    <td th:text="${c.gender?'Nam':'Nữ'}"></td>
+                    <td th:text="${#dates.format(c.birthday,'dd/MM/yyyy')}"></td>
+                    <td th:text="${c.address}"></td>
+                    <td th:text="${c.email}"></td>
+                    <td th:text="${c.phone}"></td>
+                </tr>
+            </table>
+        </div>
+        <a th:href="@{/customers/insertCustomer}">Thêm mới khách hàng</a>
+    </div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
